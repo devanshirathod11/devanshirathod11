@@ -1,0 +1,31 @@
+name: Banking Risk Analytics CI
+on:
+  push:
+    paths:
+      - "projects/banking-risk-analytics/**"
+  pull_request:
+    paths:
+      - "projects/banking-risk-analytics/**"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/banking-risk-analytics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: projects/banking-risk-analytics/requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run unit tests
+        run: pytest -q
+      - name: Validate generated data and model pipeline
+        run: |
+          python -m src.generate_data --rows 1200 --output data/ci_loans.csv
+          python -c "import pandas as pd; from src.data_quality import validate_loans; e=validate_loans(pd.read_csv('data/ci_loans.csv')); assert not e, e"
+          python -m src.metrics --input data/ci_loans.csv
+          python -m src.train_model --input data/ci_loans.csv --output reports/ci_metrics.json
