@@ -4,18 +4,6 @@ An end-to-end financial-services analytics portfolio project demonstrating retai
 
 > **Synthetic-data project.** All records are fictional. This is not a banking system, a regulated credit model, or a lending decision tool.
 
-## Online dashboard: Credit Risk Compass
-
-A companion dashboard is being developed in Lovable to present the portfolio analytics through an interactive web interface.
-
-- **Lovable project:** [Credit Risk Compass](https://lovable.dev/projects/d4d663bd-8cfa-4fa4-8ca1-111855c62624)
-- **Preview URL:** [Open preview](https://id-preview--d4d663bd-8cfa-4fa4-8ca1-111855c62624.lovable.app)
-- **Build status:** Project scaffold created; interactive build is not yet confirmed complete.
-- **Publication status:** Not publicly published.
-- **Data status:** Planned demo dataset is synthetic and illustrative.
-
-The online dashboard is intended to complement—not replace—the Python/Streamlit implementation in this repository. Its planned modules include executive overview, portfolio analytics, credit-risk segmentation, early-warning monitoring, collections prioritisation, expected-loss scenarios, customer-level exploration, and methodology.
-
 ## Business questions
 
 - What is the portfolio's outstanding exposure and delinquency profile?
@@ -38,7 +26,7 @@ The online dashboard is intended to complement—not replace—the Python/Stream
 
 ## Technology
 
-Python, pandas, NumPy, scikit-learn, SQL, PostgreSQL, pytest, Matplotlib, Streamlit, GitHub Actions. The companion web dashboard is being prototyped with Lovable.
+Python, pandas, NumPy, scikit-learn, SQL, PostgreSQL, pytest, Matplotlib, Streamlit, GitHub Actions.
 
 ## Project structure
 
