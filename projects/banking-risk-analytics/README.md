@@ -27,7 +27,7 @@ This project builds an analytical workflow to answer:
 
 ## Technology
 
-Python · pandas · NumPy · scikit-learn · SQL · PostgreSQL · pytest · Matplotlib
+Python · pandas · NumPy · scikit-learn · SQL · PostgreSQL · pytest · Matplotlib · Streamlit · GitHub Actions
 
 ## Repository layout
 
@@ -96,11 +96,11 @@ The generated records include fictional fields such as:
 - Months on book and days past due
 - A synthetic default target
 
-The data generator will document assumptions and distributions. No real customer or financial institution data is used.
+The data generator documents assumptions and distributions in code. No real customer or financial institution data is used.
 
 ## Modelling approach
 
-The planned baseline uses a stratified train/test split and a scikit-learn classification pipeline. Preprocessing is fitted only on training data. Post-outcome information is excluded from model features.
+The baseline uses a stratified train/test split and a scikit-learn classification pipeline. Preprocessing is fitted only on training data. Post-outcome information is excluded from model features.
 
 Evaluation will include:
 - Class distribution and baseline comparison
