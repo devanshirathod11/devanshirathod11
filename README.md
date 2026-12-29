@@ -24,20 +24,33 @@ Previously, I worked on LLM-based query and retrieval systems at **BISAG-N** and
 | **Retrieval** | Embeddings, semantic search, pgvector, Milvus, Chroma, Pinecone |
 | **AI Quality** | Model benchmarking, automated evaluation, adversarial and prompt-injection testing |
 | **Applied ML** | Computer vision, oriented object detection, multi-object tracking |
+| **Financial Analytics** | Credit-risk analytics, portfolio monitoring, risk segmentation, expected-loss scenarios |
 
 ## Featured Projects
 
+### Banking Risk Analytics & Credit Risk Intelligence
+
+An end-to-end synthetic retail-lending analytics project covering portfolio KPIs, transparent risk segmentation, baseline credit-risk modelling, data quality, and expected-loss sensitivity analysis.
+
+- [Python analytics and modelling source code](projects/banking-risk-analytics/)
+- [Online dashboard — Credit Risk Compass](https://lovable.dev/projects/d4d663bd-8cfa-4fa4-8ca1-111855c62624)
+
+The Lovable dashboard is currently an in-progress build; its scaffold exists, but the interactive implementation and public deployment are pending. All financial records and outputs are synthetic and illustrative.
+
 ### Banking Conversational Text-to-SQL
+
 Research on natural-language querying over structured data using open-source LLMs, including zero-shot versus fine-tuned evaluation.
 
 [View repository →](https://github.com/devanshirathod11/booksql-thesis)
 
 ### Oriented Bounding Box Model Evaluation
+
 Benchmarking oriented object-detection models on aerial imagery. My resume reports a baseline of **mAP 0.4070 at IoU 0.5**, with evaluation also covering IoU, angle error, and inference speed.
 
 [View repository →](https://github.com/devanshirathod11/ComputerVisionProject)
 
 ### Additional Projects
+
 - [House Price Prediction](https://github.com/devanshirathod11/House_Price_Prediction)
 - [Wine Quality Prediction](https://github.com/devanshirathod11/Wine_Quality_Prediction)
 
