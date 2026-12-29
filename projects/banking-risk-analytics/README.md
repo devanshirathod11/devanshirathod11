@@ -1,127 +1,105 @@
 # Banking Risk Analytics & Credit Risk Intelligence
 
-An end-to-end financial-services analytics project demonstrating retail loan portfolio monitoring, credit-risk segmentation, early-warning indicators, and explainable baseline modelling.
+An end-to-end financial-services analytics portfolio project demonstrating retail-loan portfolio monitoring, transparent risk segmentation, exposure analysis, and baseline credit-risk modelling.
 
-> **Synthetic-data portfolio project.** All records are fictional and generated for learning. This is not a banking system, regulated credit model, or lending decision tool.
+> **Synthetic-data project.** All records are fictional. This is not a banking system, a regulated credit model, or a lending decision tool.
 
-## Business context
+## Business questions
 
-A bank's risk and portfolio teams need more than a model score. They need to understand portfolio composition, monitor repayment behaviour, identify deteriorating segments, and communicate potential exposure in a transparent way.
+- What is the portfolio's outstanding exposure and delinquency profile?
+- How does current synthetic repayment status vary across transparent borrower risk tiers?
+- Which origination vintages currently show higher delinquency?
+- How sensitive is an expected-loss scenario to the LGD assumption?
+- How can a baseline model support analysis without replacing human review?
 
-This project builds an analytical workflow to answer:
-1. What does the loan portfolio look like by product, geography, income band, and risk segment?
-2. What proportion of accounts are delinquent or have reached 30+ / 90+ days past due?
-3. Which borrower and loan attributes are associated with the synthetic default outcome?
-4. How well does a baseline model identify higher-risk accounts?
-5. What should be escalated for human review?
-
-## Scope and deliverables
+## Implemented capabilities
 
 - Reproducible synthetic retail-loan data generation.
-- Data-quality validation and a documented data dictionary.
-- SQL schema and portfolio analysis queries.
-- Exploratory analysis of portfolio composition and repayment outcomes.
-- Baseline credit-risk classification with leakage-aware evaluation.
-- Explainable risk segmentation and transparent reason codes.
-- Dashboard-ready portfolio KPIs and model evaluation outputs.
+- Data-quality checks and portfolio KPI calculations.
+- Rule-based Low / Medium / High risk segmentation with explicit thresholds.
+- Segment-level account, exposure, delinquency and synthetic-default summaries.
+- Origination-quarter vintage summaries of the generated current status.
+- Expected-loss scenario: heuristic PD proxy × user-selected LGD × outstanding balance.
+- Baseline scikit-learn classifier and evaluation metrics.
+- PostgreSQL-compatible schema and analysis queries.
+- Streamlit dashboard, EDA notebook, pytest tests and GitHub Actions workflow.
 
 ## Technology
 
-Python · pandas · NumPy · scikit-learn · SQL · PostgreSQL · pytest · Matplotlib · Streamlit · GitHub Actions
+Python, pandas, NumPy, scikit-learn, SQL, PostgreSQL, pytest, Matplotlib, Streamlit, GitHub Actions.
 
-## Repository layout
+## Project structure
 
 ```text
 banking-risk-analytics/
-├── README.md
-├── requirements.txt
+├── app.py
 ├── data/
-│   └── README.md
-├── notebooks/
-│   └── 01_portfolio_exploration.ipynb
+├── notebooks/01_portfolio_exploration.ipynb
+├── reports/
+├── sql/schema.sql
 ├── src/
-│   ├── __init__.py
+│   ├── analytics.py
+│   ├── data_quality.py
+│   ├── eda.py
 │   ├── generate_data.py
 │   ├── metrics.py
 │   └── train_model.py
-├── sql/
-│   └── schema.sql
-├── tests/
-│   └── test_metrics.py
-└── reports/
-    └── README.md
+└── tests/
 ```
 
-## Getting started
+## Run locally
 
-Python 3.10+ is recommended.
+Python 3.10+ recommended.
 
 ```bash
 python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# macOS / Linux
-source .venv/bin/activate
-
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python -m src.generate_data --rows 5000 --output data/loans.csv
 python -m src.metrics --input data/loans.csv
 pytest -q
 python -m src.train_model --input data/loans.csv --output reports/model_metrics.json
+python -m src.eda --input data/loans.csv --output-dir reports
+streamlit run app.py
 ```
 
-## Portfolio KPIs
+## KPI definitions
 
-| KPI | Project definition |
+| KPI | Definition |
 |---|---|
-| Delinquency rate | Accounts with positive days-past-due / all accounts |
-| 30+ DPD rate | Accounts at least 30 days past due / all accounts |
-| 90+ DPD rate | Accounts at least 90 days past due / all accounts; used as an NPL proxy only |
-| Synthetic default rate | Accounts with generated default outcome / all accounts |
-| Outstanding exposure | Sum of outstanding loan balances |
-| Defaulted exposure | Outstanding balance of accounts with synthetic default outcome |
-| Expected-loss proxy | PD × LGD × EAD under documented synthetic assumptions |
-| ROC-AUC / PR-AUC | Baseline model discrimination metrics |
-| Recall / precision | Default identification performance at a documented threshold |
+| Delinquency rate | Accounts with DPD > 0 / all accounts |
+| 30+ DPD rate | Accounts with DPD ≥ 30 / all accounts |
+| 90+ DPD rate | Accounts with DPD ≥ 90 / all accounts; educational proxy only |
+| Outstanding exposure (EAD proxy) | Sum of outstanding balances |
+| Synthetic default rate | Generated default outcomes / all accounts |
+| Expected-loss proxy | Heuristic PD proxy × assumed LGD × outstanding balance |
 
-Every reported rate should include its numerator, denominator, and observation window. The 90+ DPD metric is an educational proxy and must not be presented as a regulatory NPA/NPL classification.
+## Risk segmentation
 
-## Data design
+The dashboard assigns a transparent tier using illustrative thresholds:
+- **High:** credit score < 600, or DTI ≥ 0.50, or payment utilisation ≥ 0.85.
+- **Medium:** not High, and credit score < 680, or DTI ≥ 0.35, or utilisation ≥ 0.70.
+- **Low:** none of the above conditions.
 
-The generated records include fictional fields such as:
-- Account identifiers and origination date
-- Loan amount, outstanding balance, interest rate, and loan term
-- Annual income and debt-to-income ratio
-- Credit score and payment utilisation
-- Months on book and days past due
-- A synthetic default target
+These are demonstration rules, not bank policy. The expected-loss scenario uses a deliberately heuristic PD proxy and a configurable fixed LGD assumption. Neither is trained, calibrated, validated, or suitable for pricing, provisioning, capital, collections, or approval decisions.
 
-The data generator documents assumptions and distributions in code. No real customer or financial institution data is used.
+## Vintage interpretation
 
-## Modelling approach
+The vintage chart groups loans by origination quarter and compares their generated current DPD/default status. It is **not** a historical time series: the dataset does not contain monthly repayment snapshots, transition matrices, or roll-rate history.
 
-The baseline uses a stratified train/test split and a scikit-learn classification pipeline. Preprocessing is fitted only on training data. Post-outcome information is excluded from model features.
+## Modelling and governance limitations
 
-Evaluation will include:
-- Class distribution and baseline comparison
-- Confusion matrix
-- ROC-AUC and PR-AUC
-- Precision, recall, and F1
-- Threshold analysis
-- Segment-level performance review
+The baseline classifier is trained on synthetic outcomes. Its metrics describe only this generated dataset. Production use would require representative and legally obtained data, feature and target governance, leakage review, independent validation, calibration, fairness testing, privacy and security controls, drift monitoring, and human oversight.
 
-Scores are illustrative and are not validated probabilities of default. A production system would require representative data, governance, independent validation, privacy and security controls, fairness assessment, monitoring, and human oversight.
+## Suggested portfolio walkthrough
 
-## Roadmap
-
-- [x] Define financial-services use case and synthetic-data boundary
-- [x] Establish project structure and KPI definitions
-- [ ] Implement synthetic loan generation
-- [ ] Add data-quality checks and portfolio metrics
-- [ ] Add SQL schema and analysis queries
-- [ ] Train and evaluate baseline model
-- [ ] Add charts and dashboard-ready outputs
-- [ ] Add automated CI checks
+1. Explain the business problem and the difference between portfolio monitoring and credit decisioning.
+2. Show the data-quality and KPI pipeline.
+3. Compare risk-segment exposure and delinquency.
+4. Change the LGD slider and explain the expected-loss sensitivity.
+5. Explain why vintage status is cross-sectional rather than historical.
+6. Discuss model limitations and controls required before any real-world deployment.
 
 ## Author
 
