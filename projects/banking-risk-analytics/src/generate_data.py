@@ -9,7 +9,7 @@ def generate_loans(rows: int = 5000, seed: int = 42) -> pd.DataFrame:
     if rows < 100:
         raise ValueError("rows must be at least 100")
     rng = np.random.default_rng(seed)
-    income = np.clip(rng.lognormal(11.0, 0.48, rows), 180_000, 5_000_000)
+    income = np.clip(rng.lognormal(12.5, 0.48, rows), 180_000, 5_000_000)
     amount = np.clip(income * rng.uniform(0.15, 2.2, rows), 30_000, 2_500_000)
     term = rng.choice([12, 24, 36, 48, 60], rows, p=[.08, .16, .34, .22, .20])
     score = np.clip(rng.normal(690, 65, rows), 400, 850).round().astype(int)
